@@ -152,6 +152,7 @@ const CALCS=[
 {id:'con',n:'Contracción lineal',u:'% (media)',dec:2,tbl:['D. inicial (mm)','D. final (mm)'],f:[],fo:'CL = (Di − Df) / Di · 100',rf:(a,b)=>(a-b)/a*100,c:()=>tsum()},
 {id:'rec',n:'Rechazo de barbotina',u:'% rechazo',dec:2,tbl:['Densidad (g/cc)','Peso rechazo (g)'],rows:3,rowwise:1,f:[],fo:'% rechazo = Peso rechazo / (ρ · (156,33 − 154,6 / ρ)) · 100',rf:(d,pr)=>{const cs=156.33-154.6/d;return pr/(d*cs)*100},c:()=>tsum()},
 {id:'ata',n:'Densidad atomizado',u:'g/cc',dec:3,f:[['fl','Fluidez (tiempo en segundos)'],['b','Peso atomizado + LBG (g)']],fo:'Anotá el peso total (atomizado + LBG): la fórmula ya está incluida · Densidad = (Peso − 141,6) / 500',c:v=>{const r=(v.b-141.6)/500;return isFinite(v.fl)?{r,ex:['Fluidez: '+fmt(v.fl,1)+' s']}:r}},
+{id:'cal',n:'Calcimetría',u:'%',dec:2,f:[['m','Peso del material (g)'],['v','Volumen de CO2 desplazado (ml)']],fo:'% Carbonatos = K · V / m · K = 122 / (T + 273) con T = 24 °C (K ≈ 0,4108): la fórmula y la temperatura ya están incluidas',c:v=>122/(24+273)*v.v/v.m},
 {id:'hum',n:'Humedad (agua a agregar)',u:'ml',f:[['hi','% Humedad inicial'],['hf','% Humedad final'],['p','Peso inicial atomizado (g)']],fo:'Agua = Peso inicial · (%Hf − %Hi) / 100',c:v=>{const a=v.p*(v.hf-v.hi)/100;return{r:a,ex:['Peso final atomizado: '+fmt(v.p+a)+' g']}}}
 ];
 let MSG='',S={days:{},ev:{},hist:{}},tab='med',cur=new Date(),calc=null;
@@ -467,7 +468,7 @@ function fillD(t,nums){
  say(fmtN(v)+'. '+msg)}
 function read(){const x=resText();say(tab!=='med'||!calc?'No hay ninguna medición abierta.':x||'Todavía faltan datos para calcular.')}
 /* ---------- intérprete ---------- */
-const NAV=[[/redond/,'dar'],[/rectang/,'dre'],[/absorc|\ba\.?a\b/,'abs'],[/granul/,'gra'],[/resisten|mecanic/,'mec'],[/contrac/,'con'],[/rechazo|barbotina/,'rec'],[/atomiz/,'ata'],[/humedad/,'hum']];
+const NAV=[[/redond/,'dar'],[/rectang/,'dre'],[/absorc|\ba\.?a\b/,'abs'],[/granul/,'gra'],[/resisten|mecanic/,'mec'],[/contrac/,'con'],[/rechazo|barbotina/,'rec'],[/atomiz/,'ata'],[/calcimetr|carbonato/,'cal'],[/humedad/,'hum']];
 function handle(raw){setSt('thinking');$('vt').textContent=raw;const t=norm(raw),nums=(t.match(/\d+(?:#\d+)?/g)||[]).map(x=>x.replace('#','.'));
  if(pend){const p=pend;pend=null;if(/\b(si|dale|confirmo|ok|adelante|claro|seguro)\b/.test(t))p();else say('Cancelado.');return}
  if(/\b(terminar|termina|terminemos|chau|adios|desactivar|apagar|apaga|fin|basta)\b/.test(t)){say('Hasta luego.',off);return}
