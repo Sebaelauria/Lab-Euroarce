@@ -158,6 +158,73 @@ nav button.on span{background:color-mix(in srgb,var(--ac) 14%,transparent)}
 [data-skin=noche] #rtop{background:var(--sf);border-color:rgba(52,211,153,.3)}
 [data-skin=pop] .rbox{background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
 [data-skin=pop] #rtop{background:#ffd166;border:2px solid #111}
+
+/* ===== responsive: menos scroll ===== */
+main{max-width:820px;width:100%;margin:0 auto;padding:12px 14px 14px}
+.back{display:inline-block;vertical-align:middle;width:36px;height:36px;padding:0;font-size:0;margin:0 2px 0 -6px}
+.back::before{content:'‹';font-size:34px;line-height:34px;display:block;text-align:center}
+.back+h1{display:inline-block;vertical-align:middle;margin:0 0 8px;max-width:calc(100% - 44px);font-size:21px;line-height:1.15}
+.back+h1+*{margin-top:2px}
+.card{padding:12px;margin-bottom:8px}
+input,textarea,select.rs{padding:9px 12px;margin-top:3px}
+label{margin-bottom:7px;font-size:12px}
+.f{line-height:1.3}
+button.b,button.g{min-height:42px}
+.rbox{margin:10px 0 4px;padding:10px 14px}
+.rbox .res{font-size:32px;margin:0}
+#rtop,.rl{display:inline-block;vertical-align:middle}.rl{margin:0 0 0 8px}
+.rbox .res,.rbox #ex{display:block}
+.mx{grid-template-columns:repeat(3,1fr);gap:9px}
+.mt{min-height:0;aspect-ratio:1/1.02;padding:10px;gap:6px;border-radius:20px}
+.mt i{width:38px;height:38px;border-radius:13px}.mt i .ic{width:20px;height:20px}
+.mt b{font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt small{font-size:10.5px;margin-top:2px}
+.mt em{top:8px;right:8px}
+.mh{margin:0 2px 8px}.mh h1{font-size:25px}.mst{margin:-2px 2px 10px}.mfo{margin:10px 2px 0}
+.fm{column-gap:10px}
+.fm>label{position:relative}.fm>label>b{position:absolute!important;right:2px;top:0;float:none!important}
+.gx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gx>div{padding:3px 8px!important;background:color-mix(in srgb,var(--ac) 7%,transparent);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column;line-height:1.15}
+.gx b{font-size:15px;color:var(--ac)}
+.tb{margin-top:6px}.tb tr.f td{padding-bottom:4px}
+.tb input{padding:6px 8px!important;margin:2px 6px 2px 0!important}.tb select.rs{padding:7px 4px;margin:2px 6px 2px 0!important}
+.tb td.gv{font-size:15px}.tb td.f{font-size:12px}
+.duw{display:block}
+.duw .card{margin-bottom:6px}
+.d{aspect-ratio:1/.8;padding:3px 0}.dh{padding:0}.leg{margin:6px 0}
+.row{gap:8px}
+h2{margin:12px 0 6px}
+nav button{padding:8px 0}
+@media (max-height:760px){
+ main{padding:8px 12px 10px}.mh h1{font-size:22px}.mst{display:none}
+ .mt{aspect-ratio:auto;min-height:0;padding:8px}.mt i{width:32px;height:32px}
+ input,textarea,select.rs{padding:7px 10px}label{margin-bottom:4px}
+ button.b,button.g{min-height:38px}.rbox .res{font-size:28px}
+ .d{aspect-ratio:1/.7}
+}
+@media (min-width:560px){
+ .mx{grid-template-columns:repeat(4,1fr)}
+ .fm{grid-template-columns:repeat(3,1fr)}
+ .duw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duw .card{margin:0}
+ .gx{grid-template-columns:repeat(5,1fr)}
+}
+@media (min-width:900px){main{max-width:980px}.mx{grid-template-columns:repeat(6,1fr)}.fm{grid-template-columns:repeat(4,1fr)}}
+@media (max-height:480px) and (orientation:landscape){
+ nav button{flex-direction:row;justify-content:center;gap:8px;padding:6px 0;font-size:12px}nav span .ic{width:18px;height:18px}
+ .mx{grid-template-columns:repeat(6,1fr)}.mt{aspect-ratio:auto}.mt small{display:none}.mh,.mst{display:none}
+ .fm{grid-template-columns:repeat(4,1fr)}.rbox .res{font-size:26px}
+}
+
+.dtabs{display:flex;gap:6px;margin:0 0 8px}
+.dtabs button{flex:1;min-height:38px;padding:6px 0;font-size:13px;position:relative}
+.dtabs button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.dtabs button i{display:none;position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.dtabs button.has i{display:block}
+@media (max-width:559px){.dh0{display:none!important}}
+@media (min-width:560px){.dtabs{display:none}}
+details.al summary{font:600 13px system-ui;color:var(--ac);cursor:pointer;list-style:none;padding:6px 0}
+details.al summary::-webkit-details-marker{display:none}
+details.al summary::after{content:' ▾'}details.al[open] summary::after{content:' ▴'}
 </style></head><body>
 <main id="m"></main>
 <nav><button id="t-med" onclick="go('med')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-8.5v-6"/><path d="M8 15h8"/></svg></span>Mediciones</button><button id="t-cal" onclick="go('cal')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button><button id="t-his" onclick="go('his')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/></svg></span>Historial</button></nav>
@@ -258,20 +325,22 @@ function editDay(k){SD=k;const s=S.days[k]||{},ev=S.ev[k]||[];
  o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sel=b.dataset.c;pt();o.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
  o.querySelector('#cl').onclick=()=>{delete S.days[k];save();o.remove();render()};
  o.querySelector('#ok').onclick=()=>{S.noal=S.noal||{};if(o.querySelector('#alk').checked)delete S.noal[k];else S.noal[k]=true;S.days[k]={s:sel,note:o.querySelector('#nt').value};save();o.remove();render()}}
-function medHTML(){const IC=ICONS,NM={dar:['Dens. redondas','densidad aparente'],dre:['Dens. rectang.','densidad aparente'],abs:['Absorción','de agua'],gra:['Granulometría','por tamices'],mec:['Resistencia','mecánica'],con:['Contracción','lineal'],rec:['Rechazo','de barbotina'],ata:['Atomizado','densidad'],cal:['Calcimetría','% carbonatos'],hum:['Humedad','agua a agregar']};
+function medHTML(){const IC=ICONS,NM={dar:['Redondas','dens. aparente'],dre:['Rectangulares','dens. aparente'],abs:['Absorción','de agua'],gra:['Granulometría','por tamices'],mec:['Resistencia','mecánica'],con:['Contracción','lineal'],rec:['Rechazo','de barbotina'],ata:['Atomizado','densidad'],cal:['Calcimetría','% carbonatos'],hum:['Humedad','agua a agregar']};
  const live=c=>{const d=(S.dr||{})[c.id];if(!d)return false;if(d.TB)return d.TB.some(r=>r.some(Boolean));if(d.DU)return d.DU.some(x=>x.some(Boolean));return(c.f||[]).some(f=>!f[3]&&d[f[0]]!==undefined&&d[f[0]]!==''&&d[f[0]]!==(f[2]!==undefined?String(f[2]).replace('.',','):''))};
  const dt=new Date().toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'});
  return `<div class="mh"><div><div class="f">Laboratorio</div><h1>Lab Euroarce</h1></div><div class="hr">${skb()}<div class="mdt">${dt}</div></div></div><div class="mst"><span><b>${CALCS.reduce((a,c)=>a+(S.hist[c.id]||[]).length,0)}</b> registros hoy</span><span><b>${CALCS.filter(live).length}</b> en curso</span></div><div class="mx">`+CALCS.map((c,i)=>{const n=(S.hist[c.id]||[]).length,nm=NM[c.id]||[c.n,''],lv=live(c);return `<button class="mt ${lv?'lv':''}" style="animation-delay:${i*45}ms" onclick="open_('${c.id}')"><i>${IC[c.id]||ICONS.rec}</i>${n?`<em>${n}</em>`:''}<span><b>${nm[0]}</b><small>${lv?'● en curso':nm[1]}</small></span></button>`}).join('')+`</div><p class="f mfo">Tocá una medición, o usá el micrófono 🎙️</p>`}
-let TB=[],TC=0;const tbInit=()=>{TC=0;TB=Array.from({length:(calc&&calc.rows)||20},()=>['','']);};
+let TB=[],TC=0,TVX=0,TVV=0;const tbInit=()=>{TC=0;TVX=0;TB=Array.from({length:(calc&&calc.rows)||20},()=>['','']);};
 const pf=s=>parseFloat(String(s).replace(',','.'));
 function tvals(){return TB.map(r=>calc.rf(pf(r[0]),pf(r[1])))}
 function tsum(){const res=tvals().filter(isFinite),n=res.length;if(!n)return NaN;const m=res.reduce((a,b)=>a+b)/n,sd=n>1?Math.sqrt(res.reduce((a,b)=>a+(b-m)*(b-m),0)/(n-1)):NaN;return{r:m,ex:[]}}
 function rowsUpd(){tvals().forEach((x,i)=>{const e=document.getElementById('r'+i);if(e)e.textContent=isFinite(x)?fmt(x,2)+' %':'—'})}
-function tbs(i,j,v){TB[i][j]=v;upd()}
+function tbs(i,j,v){TB[i][j]=v;upd();tbShow()}
+function tbShow(){if(!calc||!calc.tbl||calc.rows)return;const rows=document.querySelectorAll('table.tb tr[data-i]');if(!rows.length)return;let last=-1;TB.forEach((r,i)=>{if(r[0]!==''||r[1]!==''||(r[2]||'')!=='')last=i});TVV=Math.max(10,last+4,TVX);rows.forEach(tr=>{tr.style.display=(+tr.dataset.i<TVV)?'':'none'})}
+function addPz(){TVX=TVV+3;while(TB.length<TVX)TB.push(['','']);render()}
 const isCR=id=>id==='con'||id==='rec';
 function conRef(i,v){v=v||'';return '<td><select class="rs" onchange="tbs('+i+',2,this.value)" style="margin:2px 4px 2px 0;padding:8px 2px;font-size:13px;min-width:0;width:100%"><option value="">—</option>'+REFS[calc.id].map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select></td>'}
 function tblHTML(){const h=S.hist[calc.id]||[];
- return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><div class="card">${isCR(calc.id)?'':refSel(calc.id,RFL,'refl',v=>{RFL=v;upd()})}<div class="f">${calc.fo}</div><table class="tb"><colgroup>${isCR(calc.id)?'<col style="width:31%">':''}<col style="width:8%"><col><col><col style="width:17%"></colgroup><tr class="f">${isCR(calc.id)?'<td>Referencia</td>':''}<td>#</td><td>${calc.tbl[0]}</td><td>${calc.tbl[1]}</td><td style="text-align:right"><b>Resultado</b></td></tr>${TB.map((r,i)=>`<tr>${isCR(calc.id)?conRef(i,r[2]):''}<td class="f">${i+1}</td><td><input inputmode="decimal" value="${r[0]}" oninput="tbs(${i},0,this.value)" style="margin:2px 4px 2px 0;padding:8px"></td><td><input inputmode="decimal" value="${r[1]}" oninput="tbs(${i},1,this.value)" style="margin:2px 4px 2px 0;padding:8px"></td><td id="r${i}" class="gv" style="text-align:right;white-space:nowrap">—</td></tr>`).join('')}</table><div class="row" style="margin:10px 0">${calc.rows?'':`<button class="g" onclick="TB.push(['','']);render()">+ Pieza</button>`}<button class="g" onclick="clr()">Limpiar</button></div><div class="f" id="rs" style="display:none"></div><div class="f" id="ex"></div><div style="margin-top:10px"><button class="b" onclick="sv()">Guardar</button></div></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
+ return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><div class="card">${isCR(calc.id)?'':refSel(calc.id,RFL,'refl',v=>{RFL=v;upd()})}<div class="f">${calc.fo}</div><table class="tb"><colgroup>${isCR(calc.id)?'<col style="width:31%">':''}<col style="width:8%"><col><col><col style="width:17%"></colgroup><tr class="f">${isCR(calc.id)?'<td>Referencia</td>':''}<td>#</td><td>${calc.tbl[0]}</td><td>${calc.tbl[1]}</td><td style="text-align:right"><b>Resultado</b></td></tr>${TB.map((r,i)=>`<tr data-i="${i}">${isCR(calc.id)?conRef(i,r[2]):''}<td class="f">${i+1}</td><td><input inputmode="decimal" value="${r[0]}" oninput="tbs(${i},0,this.value)" style="margin:2px 4px 2px 0;padding:8px"></td><td><input inputmode="decimal" value="${r[1]}" oninput="tbs(${i},1,this.value)" style="margin:2px 4px 2px 0;padding:8px"></td><td id="r${i}" class="gv" style="text-align:right;white-space:nowrap">—</td></tr>`).join('')}</table><div class="row" style="margin:10px 0">${calc.rows?'':`<button class="g" onclick="addPz()">+ Pieza</button>`}<button class="g" onclick="clr()">Limpiar</button></div><div class="f" id="rs" style="display:none"></div><div class="f" id="ex"></div><div style="margin-top:10px"><button class="b" onclick="sv()">Guardar</button></div></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
 let DU=[],AU=[],REF=['','','',''],CB=0;const duInit=()=>{DU=Array.from({length:12},()=>['','','','']);AU=Array.from({length:12},()=>[false,false,false,false]);REF=['','','',''];CB=0};
 function stat(a){a=a.map(pf).filter(isFinite);const n=a.length;if(!n)return null;const m=a.reduce((p,c)=>p+c)/n;return{m,sd:n>1?Math.sqrt(a.reduce((p,c)=>p+(c-m)*(c-m),0)/(n-1)):NaN,n}}
 function duSum(){const ex=[];let r=NaN;for(let b=0;b<4;b++){const s=[0,1,2].map(c=>stat(DU[b*3+c]));if(!s.some(Boolean))continue;const f=(x,u,d)=>x?fmt(x.m,u==='mm'?1:2)+' '+u+(d&&isFinite(x.sd)?' (desv. '+fmt(x.sd,2)+')'+(u==='MPa'&&x.sd>2.5?' ⚠':''):''):'—';ex.push('Cuadro '+(b+1)+(REF[b]?' · '+REF[b]:'')+': altura '+f(s[0],'mm')+' · fuerza '+f(s[1],'kgf',1)+' · R. mec '+f(s[2],'MPa',1));if(!isFinite(r))r=(s[2]||s[1]||s[0]).m}return ex.length?{r,ex}:NaN}
@@ -286,12 +355,12 @@ function autoC(b,i){const gs=[b*3,b*3+1,b*3+2];
  gs.forEach(g=>{const e=document.getElementById('d'+g+'_'+i);if(e){if(document.activeElement!==e)e.value=DU[g][i];e.classList.toggle('au',AU[g][i])}})}
 function dus(g,i,v){DU[g][i]=v;AU[g][i]=false;autoC(Math.floor(g/3),i);duUpd()}
 function dur(b,v){REF[b]=v;duUpd()}
-function duoHTML(){const h=S.hist[calc.id]||[],blk=b=>`<div class="card" style="padding:10px;margin-bottom:8px">${refSel('mec',REF[b],'rf'+b,v=>dur(b,v))}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[['Altura (mm)',0],['Fuerza (kgf)',1],['R. mec (MPa)',2]].map(([t,c])=>{const g=b*3+c;return `<div><b style="font-size:12px">${t}</b>${[0,1,2,3].map(i=>`<input id="d${g}_${i}" class="${AU[g][i]?'au':''}" inputmode="decimal" placeholder="${i+1}" value="${DU[g][i]}" oninput="dus(${g},${i},this.value)" style="padding:6px;font-size:16px;margin:2px 0">`).join('')}<div class="f" id="du${g}" style="font-size:14px;min-height:20px">—</div></div>`}).join('')}</div></div>`;
- return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><style>.au{font-style:italic;color:var(--ac);background:var(--bg)}</style><div class="f" style="margin-bottom:8px">Con dos datos de una pieza (altura, fuerza o R. mec) el tercero se calcula solo y aparece en cursiva.</div>${[0,1,2,3].map(blk).join('')}<div class="row" style="margin:4px 0 8px"><button class="g" onclick="clr()">Limpiar</button><button class="b" onclick="sv()">Guardar</button></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
+function duoHTML(){const h=S.hist[calc.id]||[],blk=b=>`<div class="card" data-b="${b}" style="padding:10px;margin-bottom:8px">${refSel('mec',REF[b],'rf'+b,v=>dur(b,v))}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[['Altura (mm)',0],['Fuerza (kgf)',1],['R. mec (MPa)',2]].map(([t,c])=>{const g=b*3+c;return `<div><b style="font-size:12px">${t}</b>${[0,1,2,3].map(i=>`<input id="d${g}_${i}" class="${AU[g][i]?'au':''}" inputmode="decimal" placeholder="${i+1}" value="${DU[g][i]}" oninput="dus(${g},${i},this.value)" style="padding:6px;font-size:16px;margin:2px 0">`).join('')}<div class="f" id="du${g}" style="font-size:14px;min-height:20px">—</div></div>`}).join('')}</div></div>`;
+ return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><style>.au{font-style:italic;color:var(--ac);background:var(--bg)}</style><div class="f" style="margin-bottom:8px">Con dos datos de una pieza (altura, fuerza o R. mec) el tercero se calcula solo y aparece en cursiva.</div><div class="dtabs">${[0,1,2,3].map(b=>`<button class="g" data-t="${b}" onclick="duTab(${b})">Cuadro ${b+1}<i></i></button>`).join('')}</div><div class="duw">${[0,1,2,3].map(blk).join('')}</div><div class="row" style="margin:4px 0 8px"><button class="g" onclick="clr()">Limpiar</button><button class="b" onclick="sv()">Guardar</button></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
 function open_(id){calc=CALCS.find(c=>c.id===id);const d0=(S.dr||{})[id];if(calc.tbl){tbInit();TC=0;if(d0&&d0.TB){TB=d0.TB;TC=d0.TC||0;if(TC===1&&TB.every(x=>x[0]===''))TC=0}}if(calc.duo){duInit();if(d0&&d0.DU&&d0.DU.length===12){DU=d0.DU;REF=d0.REF||REF;if(d0.AU&&d0.AU.length===12)AU=d0.AU}}const q=history.state||{};history[q.c?'replaceState':'pushState']({tab:'med',c:id},'');render();if(d0&&!calc.tbl&&!calc.duo){calc.f.forEach(f=>{const e=document.getElementById('i-'+f[0]);if(!f[3]&&e&&d0[f[0]]!==undefined)e.value=d0[f[0]]});upd()}}
 function vals(){const v={};calc.f.forEach(([k])=>v[k]=parseFloat(String(document.getElementById('i-'+k).value).replace(',','.')));return v}
 function calcHTML(){if(calc.tbl)return tblHTML();if(calc.duo)return duoHTML();const h=S.hist[calc.id]||[];
- return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><div class="card${calc.f.length>=4&&calc.id!=='gra'?' fm':''}">${refSel(calc.id,RFL,'refl',v=>{RFL=v;upd()})}${calc.f.map(([k,l,d,fx])=>`<label>${l}${fx?' · fija':''}${/^t\d$/.test(k)?`<b id="p-${k}" style="float:right;font-size:16px;color:var(--ac)"></b>`:''}<input id="i-${k}" inputmode="decimal" oninput="upd()" ${fx?'readonly tabindex="-1" style="opacity:.6"':''} value="${d!==undefined?String(d).replace('.',','):''}"></label>`).join('')}<div class="f">${calc.fo}</div>${calc.id==='gra'?'<div id="ex" style="margin:8px 0"></div><div class="f" id="rs">—</div>':isDap(calc.id)?`<div class="rbox"><div id="rtop">${esc(RFL||'Sin referencia')}</div><div class="rl">Densidad aparente</div><div class="res" id="rs">—</div><div class="f" id="ex"></div></div>`:calc.id==='gra'?'<div class="res" id="rs">—</div><div class="f" id="ex"></div>':`<div class="rbox"><div id="rtop">${esc(RFL||'Sin referencia')}</div><div class="rl">${calc.id==='cal'?'% Carbonatos':calc.n}</div><div class="res" id="rs">—</div><div class="f" id="ex"></div></div>`}<div class="row" style="margin-top:10px"><button class="g" onclick="clr()">Limpiar</button><button class="b" onclick="sv()">Guardar</button></div></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
+ return `<button class="back" onclick="back()">‹ Mediciones</button><h1>${calc.n}</h1><div class="card${calc.f.length>=4?' fm':''}">${refSel(calc.id,RFL,'refl',v=>{RFL=v;upd()})}${calc.f.map(([k,l,d,fx])=>`<label>${/^t\d$/.test(k)?l.replace('Tamiz + muestra ','Tamiz '):l}${fx?' · fija':''}${/^t\d$/.test(k)?`<b id="p-${k}" style="float:right;font-size:16px;color:var(--ac)"></b>`:''}<input id="i-${k}" inputmode="decimal" oninput="upd()" ${fx?'readonly tabindex="-1" style="opacity:.6"':''} value="${d!==undefined?String(d).replace('.',','):''}"></label>`).join('')}<div class="f">${calc.fo}</div>${calc.id==='gra'?'<div id="ex" style="margin:8px 0"></div><div class="f" id="rs">—</div>':isDap(calc.id)?`<div class="rbox"><div id="rtop">${esc(RFL||'Sin referencia')}</div><div class="rl">Densidad aparente</div><div class="res" id="rs">—</div><div class="f" id="ex"></div></div>`:calc.id==='gra'?'<div class="res" id="rs">—</div><div class="f" id="ex"></div>':`<div class="rbox"><div id="rtop">${esc(RFL||'Sin referencia')}</div><div class="rl">${calc.id==='cal'?'% Carbonatos':calc.n}</div><div class="res" id="rs">—</div><div class="f" id="ex"></div></div>`}<div class="row" style="margin-top:10px"><button class="g" onclick="clr()">Limpiar</button><button class="b" onclick="sv()">Guardar</button></div></div><h2 style="display:flex;justify-content:space-between;align-items:center">Historial<button class="g" onclick="trend()" style="padding:6px 12px;min-height:0;font-size:14px">Tendencia</button></h2>${h.length?h.slice().reverse().slice(0,30).map(x=>hi(x)).join(''):'<p class="f">Sin registros todavía.</p>'}`}
 const SHORT={con:'Contracción lineal (media)',rec:'Rechazo (media)'};
 const pairs=l=>{l=String(l);const q=l.indexOf(': ');return q<0?null:[l.slice(0,q),l.slice(q+2)]};
 function histHTML(c,e,t){const top=eTop(e,t),ex=e.ex||[];
@@ -304,7 +373,7 @@ function histHTML(c,e,t){const top=eTop(e,t),ex=e.ex||[];
 function ataRes(o){return (o.ex||[]).map(x=>{const q=pairs(x);return q?gl(esc(q[0]),esc(q[1])):esc(x)}).join('')}
 function hi(x){return histHTML(calc,x,x.d)}
 function graUpd(o){const ex=document.getElementById('ex'),rs=document.getElementById('rs');
- ex.innerHTML='<table style="width:100%;border-collapse:collapse">'+o.rows.map(([m,p])=>`<tr><td class="f" style="padding:4px 0">${m} µm</td><td class="gv" style="text-align:right">${isFinite(p)?fmt(p,2)+' %':'—'}</td></tr>`).join('')+'</table>';
+ ex.innerHTML='<div class="gx">'+o.rows.map(([m,p])=>`<div><span class="f">${m}</span><b>${isFinite(p)?fmt(p,2)+' %':'—'}</b></div>`).join('')+'</div>';
  rs.textContent=isFinite(o.r)?'Total retenido: '+fmt(o.r,2)+' % · Finos/pérdida: '+fmt(100-o.r,2)+' %':'—';
  o.rows.forEach(([m,p,i])=>{const e=document.getElementById('p-t'+i);if(e)e.textContent=isFinite(p)?fmt(p,2)+' %':''})}
 const R=x=>typeof x==='number'?{r:x,ex:[]}:x;
@@ -339,12 +408,12 @@ function alCard(){const now=Date.now(),l=alarmList(14),nx=l.filter(a=>a.a>now&&!
  return `<div class="card"><div class="row"><b>Aviso de fin de jornada</b><input type="checkbox" ${S.al.on?'checked':''} onchange="alOn(this.checked)" style="width:24px;height:24px;margin:0"></div>
  <p class="f" style="margin:6px 0">${!S.al.on?'Desactivado. No suena ningún aviso.':nx?'Próximo aviso: <b>'+fmtDT(nx.a)+'</b>':'No hay avisos próximos.'}${sin&&S.al.on?' · '+sin+' día(s) de trabajo sin horario de salida (cargalo abajo).':''}</p>
  ${S.al.on&&nx?`<button class="g" onclick="alSkip('${nx.k}')">Saltar este aviso</button>`:''}
- <label class="f" style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px">Minutos antes de terminar<input type="number" value="${S.al.min}" onchange="alMin(this.value)" style="width:80px;margin:0;padding:6px"></label>
+ <details class="al" ${ALO?'open':''} ontoggle="ALO=this.open" style="margin-top:8px"><summary>Ajustes y alarma del teléfono</summary><label class="f" style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px">Minutos antes de terminar<input type="number" value="${S.al.min}" onchange="alMin(this.value)" style="width:80px;margin:0;padding:6px"></label>
  <p class="f" style="margin:8px 0 2px">Hora de salida por turno (se usa solo si el archivo importado no trae el horario):</p>${f('M','Mañana')}${f('T','Tarde')}${f('N','Noche')}${f('P','Partida')}
- <p class="f" style="margin:8px 0">Una app instalada desde el navegador no puede sonar en segundo plano: el teléfono la congela cuando no la usás, aunque tenga todos los permisos. Para que suene con la app cerrada, usá el reloj o el calendario del teléfono:</p>${S.al.on&&nx&&nx.a-now<86400000?`<a href="intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${new Date(nx.a).getHours()};i.android.intent.extra.alarm.MINUTES=${new Date(nx.a).getMinutes()};S.android.intent.extra.alarm.MESSAGE=Fin%20de%20jornada;end" style="display:block;text-align:center;text-decoration:none;margin:0 0 8px;padding:12px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-weight:600">⏰ Poner el próximo aviso (${new Date(nx.a).toTimeString().slice(0,5)}) como alarma del reloj</a>`:''}<button class="g" onclick="alIcs()">Exportar todos los avisos al calendario (.ics)</button></div>`}
+ <p class="f" style="margin:8px 0">Una app instalada desde el navegador no puede sonar en segundo plano: el teléfono la congela cuando no la usás, aunque tenga todos los permisos. Para que suene con la app cerrada, usá el reloj o el calendario del teléfono:</p>${S.al.on&&nx&&nx.a-now<86400000?`<a href="intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${new Date(nx.a).getHours()};i.android.intent.extra.alarm.MINUTES=${new Date(nx.a).getMinutes()};S.android.intent.extra.alarm.MESSAGE=Fin%20de%20jornada;end" style="display:block;text-align:center;text-decoration:none;margin:0 0 8px;padding:12px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-weight:600">⏰ Poner el próximo aviso (${new Date(nx.a).toTimeString().slice(0,5)}) como alarma del reloj</a>`:''}<button class="g" onclick="alIcs()">Exportar todos los avisos al calendario (.ics)</button></details></div>`}
 (()=>{let x0,y0,t0;const m=document.getElementById('m');m.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});m.addEventListener('touchend',e=>{if(tab!=='cal'||calc||document.querySelector('.sheet'))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<700)mv(dx<0?1:-1)},{passive:true})})();
 
-S.arch=S.arch||{};let HSEL=null,HM='';
+S.arch=S.arch||{};let HSEL=null,HM='',ALO=false;
 function todayK(){const x=new Date();return key(x.getFullYear(),x.getMonth(),x.getDate())}
 function entryDay(e){if(e.dk)return e.dk;const m=(e.d||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=+m[3]<100?2000+ +m[3]:+m[3];return key(y,+m[2]-1,+m[1])}return todayK()}
 function rollover(){const t=todayK();let mv=false;Object.keys(S.hist).forEach(id=>{const keep=[];(S.hist[id]||[]).forEach(e=>{const k=entryDay(e);if(k<t){((S.arch[k]=S.arch[k]||{})[id]=S.arch[k][id]||[]).push(e);mv=true}else keep.push(e)});S.hist[id]=keep});if(mv)save()}
@@ -533,7 +602,7 @@ function handle(raw){setSt('thinking');$('vt').textContent=raw;const t=norm(raw)
 })();
 </script><script>
 (()=>{
-const APPV='v45';
+const APPV='v46';
 const nzs=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const tz=document.createElement('div');tz.id='tz';document.body.appendChild(tz);
 window.toast=m=>{tz.textContent=m;tz.className='on';clearTimeout(tz._t);tz._t=setTimeout(()=>{tz.className=''},2200)};
@@ -638,4 +707,10 @@ const _u=upd;upd=function(){_u.apply(this,arguments);if(calc&&!calc.duo){const d
 const _s=sv;sv=function(){const id=calc&&calc.id,n0=id?(S.hist[id]||[]).length:0;_s();toast(id&&(S.hist[id]||[]).length>n0?'Guardado ✓':'Faltan datos para guardar')};
 render();
 })();
-</script><script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||rl)return;rl=true;location.reload()});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))}</script></body></html>
+</script><script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||rl)return;rl=true;location.reload()});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))}
+{const _rr=render;render=function(){const x=_rr.apply(this,arguments);try{tbShow();duShow()}catch(e){}return x}}
+function duTab(b){CB=b;duShow()}
+function duShow(){if(!calc||!calc.duo)return;document.querySelectorAll('.duw>.card').forEach(c=>c.classList.toggle('dh0',+c.dataset.b!==CB));document.querySelectorAll('.dtabs button').forEach(t=>{const b=+t.dataset.t;t.classList.toggle('on',b===CB);t.classList.toggle('has',DU.slice(b*3,b*3+3).some(a=>a.some(x=>x!=='')))})}
+{const _du=duUpd;duUpd=function(){const x=_du.apply(this,arguments);try{duShow()}catch(e){}return x}}
+
+</script></body></html>
