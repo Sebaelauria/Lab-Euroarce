@@ -536,6 +536,12 @@ h1,h2,.mt b,.res,.gv,.sec,.rbox .res,.mh h1,#rbar b,.mst b{font-family:var(--fh)
  @media(prefers-reduced-motion:reduce){.cbox,.csec{animation:none}}
  @media(prefers-reduced-motion:reduce){.hday,.hsec{animation:none}}
  @media(prefers-reduced-motion:reduce){.mh .f::before{animation:none}}
+
+/* ===== Ajuste Android: reservar la zona de navegación del sistema ===== */
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),30px)}
+nav{padding-bottom:calc(9px + max(env(safe-area-inset-bottom,0px),30px))}
+@media(max-height:700px){body{padding-bottom:max(env(safe-area-inset-bottom,0px),24px)}nav{padding-bottom:calc(7px + max(env(safe-area-inset-bottom,0px),24px))}}
+
 </style></head><body>
 <main id="m"></main>
 <nav><button id="t-med" onclick="go('med')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-8.5v-6"/><path d="M8 15h8"/></svg></span>Mediciones</button><button id="t-cal" onclick="go('cal')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button><button id="t-his" onclick="go('his')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/></svg></span>Historial</button></nav>
