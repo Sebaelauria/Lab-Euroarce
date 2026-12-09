@@ -274,6 +274,54 @@ nav button.on{color:#087f8c;background:#eaf5f5}nav span .ic{width:21px;height:21
 @media(max-width:380px){.mh{padding:18px 15px}.mh h1{font-size:25px}.mt{min-height:116px;padding:12px}.mt i{width:38px;height:38px}.mst span{padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none}}
 
+
+/* ===== Pantalla principal sin desplazamiento ===== */
+html,body{height:100%;height:100dvh;overflow:hidden}
+body{min-height:0}
+main#m{min-height:0;min-width:0;flex:1;overflow-y:auto;overscroll-behavior:contain}
+main#m.home-screen{display:flex;flex-direction:column;overflow:hidden;padding:clamp(10px,2vh,18px) clamp(12px,3vw,24px) 8px;gap:clamp(7px,1.2vh,12px)}
+.home-screen .mh{flex:none;margin:0;padding:clamp(12px,2vh,18px) clamp(14px,3vw,22px);min-height:66px;border-radius:19px}
+.home-screen .mh h1{font-size:clamp(21px,3vh,27px)}
+.home-screen .mh .f{font-size:9px;letter-spacing:1.5px}
+.home-screen .mdt{display:none}
+.home-screen .mst{flex:none;margin:0 2px;gap:7px}
+.home-screen .mst span{padding:5px 10px;font-size:10px;border-radius:10px}
+.home-screen .mst b{font-size:13px}
+.home-screen .mx{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.2vw,11px);align-content:stretch}
+.home-screen .mt{min-width:0;min-height:0;aspect-ratio:auto;padding:clamp(7px,1.5vh,13px);border-radius:17px;gap:5px;box-shadow:0 4px 13px rgba(23,55,75,.055)}
+.home-screen .mt.major{grid-column:span 2;grid-row:span 2;padding:clamp(12px,2vh,20px);border-radius:21px}
+.home-screen .mt.medium{grid-column:span 2}
+.home-screen .mt.compact{grid-column:span 1;padding:8px;gap:3px;border-radius:14px}
+.home-screen .mt i{width:clamp(28px,5vh,43px);height:clamp(28px,5vh,43px);font-size:19px;border-radius:12px}
+.home-screen .mt.major i{width:clamp(42px,7vh,58px);height:clamp(42px,7vh,58px);border-radius:17px}
+.home-screen .mt b{font-size:clamp(10px,1.7vh,14px);white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-screen .mt.major b{font-size:clamp(14px,2.2vh,19px)}
+.home-screen .mt small{font-size:clamp(8px,1.25vh,10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-screen .mt.compact i{width:27px;height:27px;font-size:15px;border-radius:9px}
+.home-screen .mt.compact b{font-size:clamp(9px,1.45vh,11px)}
+.home-screen .mt.compact small{font-size:8px}
+.home-screen .mt em{top:7px;right:7px;font-size:9px;min-width:18px;padding:2px 5px}
+.home-screen .mfo{flex:none;margin:0 0 2px;text-align:center;font-size:10px}
+@media(max-height:650px){
+ main#m.home-screen{gap:6px;padding-top:7px;padding-bottom:5px}
+ .home-screen .mh{min-height:52px;padding:9px 13px}
+ .home-screen .mh h1{font-size:20px}
+ .home-screen .mst{display:none}
+ .home-screen .mt.major{padding:9px}
+ .home-screen .mt.major i{width:35px;height:35px}
+ .home-screen .mfo{font-size:9px}
+}
+@media(max-width:360px){.home-screen .mx{gap:5px}.home-screen .mt.compact{padding:6px}.home-screen .mt.compact b{font-size:9px}}
+@media(min-width:700px){main#m.home-screen{max-width:980px}.home-screen .mx{gap:12px}.home-screen .mt{padding:14px}}
+@media(max-height:430px) and (orientation:landscape){
+ main#m.home-screen{padding:5px 10px;gap:4px}
+ .home-screen .mh,.home-screen .mst,.home-screen .mfo{display:none}
+ .home-screen .mx{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+ .home-screen .mt.major,.home-screen .mt.medium,.home-screen .mt.compact{grid-column:span 1;grid-row:span 1;padding:6px}
+ .home-screen .mt i,.home-screen .mt.major i{width:25px;height:25px;font-size:14px}
+ .home-screen .mt b,.home-screen .mt.major b{font-size:10px}
+ .home-screen .mt small{display:none}
+}
 </style></head><body>
 <main id="m"></main>
 <nav><button id="t-med" onclick="go('med')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-8.5v-6"/><path d="M8 15h8"/></svg></span>Mediciones</button><button id="t-cal" onclick="go('cal')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button><button id="t-his" onclick="go('his')"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/></svg></span>Historial</button></nav>
@@ -323,7 +371,7 @@ function back(){if(history.state&&history.state.c)history.back();else go('med')}
 addEventListener('popstate',e=>{const q=e.state||{tab:'med',c:null};if(q.tab==='med'&&!q.c&&!calc&&tab==='med'){history.back();return}tab=q.tab||'med';calc=null;render()});
 function render(){
  ['cal','med','his'].forEach(x=>document.getElementById('t-'+x).classList.toggle('on',x===tab));
- const m=document.getElementById('m');m.innerHTML=tab==='cal'?calHTML():tab==='his'?hisHTML():(calc?calcHTML():medHTML());m.scrollTop=0;if(calc&&tab==='med')upd()}
+ const m=document.getElementById('m');m.className=(tab==='med'&&!calc)?'home-screen':'';m.innerHTML=tab==='cal'?calHTML():tab==='his'?hisHTML():(calc?calcHTML():medHTML());m.scrollTop=0;if(calc&&tab==='med')upd()}
 function calHTML(){
  const y=cur.getFullYear(),mo=cur.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),td=new Date();
  const name=new Date(y,mo,1).toLocaleDateString('es',{month:'long',year:'numeric'});
@@ -377,7 +425,8 @@ function editDay(k){SD=k;const s=S.days[k]||{},ev=S.ev[k]||[];
 function medHTML(){const IC=ICONS,NM={dar:['Redondas','dens. aparente'],dre:['Rectangulares','dens. aparente'],abs:['Absorción','de agua'],gra:['Granulometría','por tamices'],mec:['Resistencia','mecánica'],con:['Contracción','lineal'],rec:['Rechazo','de barbotina'],ata:['Atomizado','densidad'],cal:['Calcimetría','% carbonatos'],hum:['Humedad','agua a agregar']};
  const live=c=>{const d=(S.dr||{})[c.id];if(!d)return false;if(d.TB)return d.TB.some(r=>r.some(Boolean));if(d.DU)return d.DU.some(x=>x.some(Boolean));return(c.f||[]).some(f=>!f[3]&&d[f[0]]!==undefined&&d[f[0]]!==''&&d[f[0]]!==(f[2]!==undefined?String(f[2]).replace('.',','):''))};
  const dt=new Date().toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'});
- return `<div class="mh"><div><div class="f">Laboratorio</div><h1>Lab Euroarce</h1></div><div class="hr">${skb()}<div class="mdt">${dt}</div></div></div><div class="mst"><span><b>${CALCS.reduce((a,c)=>a+(S.hist[c.id]||[]).length,0)}</b> registros hoy</span><span><b>${CALCS.filter(live).length}</b> en curso</span></div><div class="mx">`+CALCS.map((c,i)=>{const n=(S.hist[c.id]||[]).length,nm=NM[c.id]||[c.n,''],lv=live(c);return `<button class="mt ${lv?'lv':''}" style="animation-delay:${i*45}ms" onclick="open_('${c.id}')"><i>${IC[c.id]||ICONS.rec}</i>${n?`<em>${n}</em>`:''}<span><b>${nm[0]}</b><small>${lv?'● en curso':nm[1]}</small></span></button>`}).join('')+`</div><p class="f mfo">Tocá una medición, o usá el micrófono 🎙️</p>`}
+ const ranked=CALCS.map((c,i)=>({...c,_i:i,_count:(S.hist[c.id]||[]).length})).sort((a,b)=>b._count-a._count||a._i-b._i);
+ return `<div class="mh"><div><div class="f">LABORATORIO · ${dt}</div><h1>Mediciones</h1></div><div class="hr">${skb()}</div></div><div class="mst"><span><b>${CALCS.reduce((a,c)=>a+(S.hist[c.id]||[]).length,0)}</b> registros</span><span><b>${CALCS.filter(live).length}</b> en curso</span></div><div class="mx">`+ranked.map((c,i)=>{const n=c._count,nm=NM[c.id]||[c.n,''],lv=live(c),size=i<2?'major':i<4?'medium':'compact';return `<button class="mt ${size} ${lv?'lv':''}" style="animation-delay:${i*35}ms" onclick="open_('${c.id}')"><i>${IC[c.id]||ICONS.rec}</i>${n?`<em>${n}</em>`:''}<span><b>${nm[0]}</b><small>${lv?'● en curso':nm[1]}</small></span></button>`}).join('')+`</div><p class="f mfo">Acceso rápido · micrófono disponible</p>`}
 let TB=[],TC=0,TVX=0,TVV=0;const tbInit=()=>{TC=0;TVX=0;TB=Array.from({length:(calc&&calc.rows)||20},()=>['','']);};
 const pf=s=>parseFloat(String(s).replace(',','.'));
 function tvals(){return TB.map(r=>calc.rf(pf(r[0]),pf(r[1])))}
